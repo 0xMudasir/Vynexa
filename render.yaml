@@ -1,0 +1,39 @@
+# Render Blueprint (New + > Blueprint, point it at this repo).
+# A paid instance is required: free web services sleep (a ~30 s cold start
+# ruins a live demo) and can't have a persistent disk.
+services:
+  - type: web
+    name: vynexa
+    runtime: docker
+    plan: starter
+    numInstances: 1          # SQLite + in-memory rate limit: exactly one instance
+    healthCheckPath: /api/health
+    disk:
+      name: vynexa-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_PATH
+        value: /data/vynexa.db
+      - key: LLM_API_KEY
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: NOTIFY_PROVIDER
+        value: console
+      - key: DEMO_MODE
+        value: "true"
+      - key: OWNER_ALERT_TO
+        sync: false
+      - key: DEMO_RECIPIENT
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_FROM_NUMBER
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false

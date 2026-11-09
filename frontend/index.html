@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vynexa answers every call for home-service businesses: books jobs, escalates emergencies, and alerts the owner." />
+  <meta name="theme-color" content="#060A1A" />
+  <title>Vynexa — AI Receptionist</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563EB'/%3E%3Cstop offset='1' stop-color='%237C3AED'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='16' fill='url(%23g)'/%3E%3Cpath d='M16 6s-6 5-6 11a6 6 0 0 0 12 0c0-2-1-3.6-2-5-.4 1.2-1.1 2-2 2 .5-2-.5-4.6-2-5.6.2 1.7-.9 3-1.7 4' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="topbar glass">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2s-7 6-7 12a7 7 0 0 0 14 0c0-2.2-1-4.2-2.4-5.8-.4 1.4-1.3 2.3-2.3 2.3.6-2.3-.6-5.4-2.3-6.5.3 2-1 3.6-2 4.6C11.3 6.4 12 4.2 12 2Z" fill="#fff"/></svg>
+      </span>
+      <div class="brand-text">
+        <span class="brand-name">Vynexa</span>
+        <span class="brand-tag" id="brand-tag"></span>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button type="button" role="tab" id="tab-live" aria-selected="true" aria-controls="view-live">Live Call</button>
+      <button type="button" role="tab" id="tab-owner" aria-selected="false" aria-controls="view-owner" tabindex="-1">Owner</button>
+    </nav>
+
+    <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>Live</span>
+  </header>
+
+  <main id="main">
+    <!-- ============================== LIVE CALL ============================== -->
+    <section id="view-live" class="live-grid" role="tabpanel" aria-labelledby="tab-live">
+
+      <!-- ---------- Call panel ---------- -->
+      <aside class="call-panel glass" aria-label="Call">
+        <div class="panel-head">
+          <div class="seg" role="group" aria-label="Interaction mode">
+            <button type="button" id="mode-text" aria-pressed="false">Text</button>
+            <button type="button" id="mode-voice" aria-pressed="true">Voice</button>
+          </div>
+          <span id="state-chip" class="state-chip" data-state="idle" role="status">
+            <span class="chip-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span id="state-text">Ready</span>
+          </span>
+        </div>
+
+        <div id="transcript" class="transcript" aria-live="polite" aria-label="Call transcript"></div>
+
+        <div class="samples">
+          <span class="micro-label">Try a sample call</span>
+          <div id="samples" class="chips"></div>
+        </div>
+
+        <div id="composer" class="composer" data-mode="voice">
+          <div class="text-only">
+            <label class="sr-only" for="msg">Caller message</label>
+            <textarea id="msg" rows="2" placeholder="Type what the caller says…"></textarea>
+            <div class="row">
+              <button type="button" id="mic-btn" class="btn ghost" aria-pressed="false">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+                <span id="mic-label">Speak</span>
+              </button>
+              <label class="toggle"><input type="checkbox" id="autosend" checked /> Auto-send</label>
+              <button type="button" id="send-btn" class="btn primary">Send</button>
+            </div>
+          </div>
+          <div class="voice-only">
+            <button type="button" id="call-btn" class="btn call">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span id="call-label">Start Call</span>
+            </button>
+            <div class="row opts">
+              <label class="toggle"><input type="checkbox" id="speak-toggle" checked /> Speak replies</label>
+              <label class="toggle" title="Let the caller interrupt Vynexa by speaking. Turn off if the mic hears Vynexa's own voice."><input type="checkbox" id="bargein-toggle" checked /> Allow interrupting</label>
+            </div>
+          </div>
+          <div class="row tools">
+            <button type="button" id="replay-btn" class="btn ghost sm" disabled>Replay</button>
+            <button type="button" id="stop-btn" class="btn ghost sm" disabled>Stop</button>
+            <button type="button" id="newcall-btn" class="btn ghost sm">New call</button>
+            <span id="status-line" class="status-line"></span>
+          </div>
+          <p id="voice-unsupported" class="note" hidden>Voice calls need Chrome or Edge. You can still type.</p>
+          <p id="error" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="feed">
+          <h2 class="micro-label">Call feed <span id="feed-count" class="count"></span></h2>
+          <ul id="feed" class="feed-list"><li class="empty">No calls yet this session.</li></ul>
+        </div>
+      </aside>
+
+      <!-- ---------- Results ---------- -->
+      <div class="results">
+        <section class="hero glass" aria-labelledby="hero-title">
+          <div class="hero-top">
+            <h2 id="hero-title" class="micro-label">Outcome</h2>
+            <span id="outcome-pill" class="pill pill-lg" hidden></span>
+          </div>
+          <p id="outcome-summary" class="hero-summary">Start a call or pick a sample to see what Vynexa does.</p>
+          <div class="tiles">
+            <div class="tile"><span class="tile-label">Appointment</span><span class="tile-value" id="t-appt">—</span></div>
+            <div class="tile"><span class="tile-label">Technician</span><span class="tile-value" id="t-tech">—</span></div>
+            <div class="tile"><span class="tile-label">Service area</span><span class="tile-value" id="t-area">—</span></div>
+            <div class="tile"><span class="tile-label">Urgency</span><span class="tile-value" id="t-urgency">—</span></div>
+          </div>
+          <p id="emergency-strip" class="emergency-strip" hidden></p>
+        </section>
+
+        <div class="pair">
+          <section class="card glass" aria-labelledby="details-title">
+            <h2 id="details-title" class="micro-label">Call details</h2>
+            <dl id="details" class="kv"><div class="kv-empty">Details appear once the caller speaks.</div></dl>
+            <details id="reasoning" class="reasoning" hidden>
+              <summary>Triage reasoning</summary>
+              <ol id="trace" class="trace"></ol>
+            </details>
+          </section>
+
+          <section class="card glass" aria-labelledby="alerts-title">
+            <h2 id="alerts-title" class="micro-label">Alerts sent</h2>
+            <ul id="alerts" class="alerts"><li class="muted-line">No call yet.</li></ul>
+          </section>
+        </div>
+
+        <section class="card glass bts" aria-labelledby="bts-title">
+          <div class="card-head">
+            <h2 id="bts-title" class="micro-label">Behind the scenes</h2>
+            <span id="elapsed" class="elapsed num"></span>
+            <button type="button" id="bts-toggle" class="btn ghost sm" aria-expanded="false" aria-controls="agent-grid">Expand</button>
+          </div>
+          <ol id="stepper" class="stepper" aria-label="Agent pipeline">
+            <li class="step" data-step="triage" data-state="idle" style="--accent: var(--agent-triage)">
+              <span class="step-dot" aria-hidden="true"></span>
+              <span class="step-name">Triage</span><span class="step-state">Idle</span><span class="step-lat num"></span>
+            </li>
+            <li class="step" data-step="knowledge" data-state="idle" style="--accent: var(--agent-knowledge)">
+              <span class="step-dot" aria-hidden="true"></span>
+              <span class="step-name">Knowledge</span><span class="step-state">Idle</span><span class="step-lat num"></span>
+            </li>
+            <li class="step" data-step="booking" data-state="idle" style="--accent: var(--agent-booking)">
+              <span class="step-dot" aria-hidden="true"></span>
+              <span class="step-name">Booking</span><span class="step-state">Idle</span><span class="step-lat num"></span>
+            </li>
+            <li class="step" data-step="reply" data-state="idle" style="--accent: var(--agent-orchestrator)">
+              <span class="step-dot" aria-hidden="true"></span>
+              <span class="step-name">Reply</span><span class="step-state">Idle</span><span class="step-lat num"></span>
+            </li>
+          </ol>
+
+          <div id="agent-grid" class="agent-grid" hidden>
+            <article class="agent-card" data-agent="triage" data-state="idle" style="--accent: var(--agent-triage)">
+              <header><span class="step-dot" aria-hidden="true"></span><h3>Triage</h3><span class="tag">ReAct</span></header>
+              <p class="agent-body">Waiting for a call.</p>
+              <div class="agent-metric" hidden></div>
+              <footer><span class="agent-lat num"></span><span class="agent-icon" aria-hidden="true"></span></footer>
+            </article>
+            <article class="agent-card" data-agent="knowledge" data-state="idle" style="--accent: var(--agent-knowledge)">
+              <header><span class="step-dot" aria-hidden="true"></span><h3>Knowledge</h3><span class="tag">RAG</span></header>
+              <p class="agent-body">Waiting for a call.</p>
+              <div class="agent-metric" hidden></div>
+              <footer><span class="agent-lat num"></span><span class="agent-icon" aria-hidden="true"></span></footer>
+            </article>
+            <article class="agent-card" data-agent="booking" data-state="idle" style="--accent: var(--agent-booking)">
+              <header><span class="step-dot" aria-hidden="true"></span><h3>Booking</h3><span class="tag">Tool-Use</span></header>
+              <p class="agent-body">Waiting for a call.</p>
+              <div class="agent-metric" hidden></div>
+              <footer><span class="agent-lat num"></span><span class="agent-icon" aria-hidden="true"></span></footer>
+            </article>
+            <article class="agent-card" data-agent="reply" data-state="idle" style="--accent: var(--agent-orchestrator)">
+              <header><span class="step-dot" aria-hidden="true"></span><h3>Orchestrator</h3><span class="tag">Planner-Router</span></header>
+              <p class="agent-body">Waiting for a call.</p>
+              <div class="agent-metric" hidden></div>
+              <footer><span class="agent-lat num"></span><span class="agent-icon" aria-hidden="true"></span></footer>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============================== OWNER ============================== -->
+    <section id="view-owner" class="owner" role="tabpanel" aria-labelledby="tab-owner" hidden>
+      <form id="owner-login" class="login card glass" autocomplete="off">
+        <h2>Owner view</h2>
+        <p class="muted">Enter the admin password to see calls, bookings and alerts.</p>
+        <label for="owner-pass" class="micro-label">Admin password</label>
+        <input id="owner-pass" type="password" autocomplete="current-password" required />
+        <p id="login-error" class="error" role="alert" hidden></p>
+        <button type="submit" class="btn primary">Open owner view</button>
+      </form>
+
+      <div id="owner-dash" hidden>
+        <div class="owner-head">
+          <h2>Owner</h2>
+          <div class="seg" role="group" aria-label="Date range">
+            <button type="button" data-range="today" aria-pressed="true">Today</button>
+            <button type="button" data-range="7d" aria-pressed="false">7 days</button>
+          </div>
+          <button type="button" id="owner-refresh" class="btn ghost sm">Refresh</button>
+          <span id="owner-updated" class="muted small"></span>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat glass"><span class="tile-label">Calls handled</span><span class="stat-value num" id="s-calls">—</span></div>
+          <div class="stat glass"><span class="tile-label">Bookings</span><span class="stat-value num" id="s-bookings">—</span></div>
+          <div class="stat glass"><span class="tile-label">Emergencies escalated</span><span class="stat-value num" id="s-emergencies">—</span></div>
+          <div class="stat glass"><span class="tile-label">After-hours calls</span><span class="stat-value num" id="s-after">—</span></div>
+          <div class="stat glass"><span class="tile-label">Est. revenue captured</span><span class="stat-value num" id="s-revenue">—</span><span class="stat-note" id="s-revenue-note">estimate</span></div>
+        </div>
+
+        <section class="card glass" aria-labelledby="calls-title">
+          <h2 id="calls-title" class="micro-label">Calls</h2>
+          <p id="owner-error" class="error" role="alert" hidden></p>
+          <table class="calls">
+            <thead><tr><th scope="col">Time</th><th scope="col">Caller</th><th scope="col">Problem</th><th scope="col">Outcome</th><th scope="col">Appointment</th></tr></thead>
+            <tbody id="calls-body"></tbody>
+          </table>
+          <p id="calls-empty" class="empty-state" hidden>No calls yet today. Calls will appear here as Vynexa answers them.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== DRAWER ============================== -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="drawer" class="drawer glass" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <h2 id="drawer-title">Call</h2>
+      <button type="button" id="drawer-close" class="btn ghost sm" aria-label="Close call details">Close</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "kb_01",
+    "category": "hours",
+    "text": "BlueFlame HVAC business hours: Monday through Friday from 7:00 AM to 7:00 PM, and Saturday from 8:00 AM to 4:00 PM. We are closed on Sunday for non-emergency service."
+  },
+  {
+    "id": "kb_02",
+    "category": "hours",
+    "text": "BlueFlame HVAC offers 24/7 emergency service every day of the year, including Sundays and major holidays. Emergency dispatch fees may apply outside of standard business hours."
+  },
+  {
+    "id": "kb_03",
+    "category": "service_area",
+    "text": "BlueFlame HVAC serves the greater Dallas metro area. Our primary Dallas ZIP codes are 75201, 75202, 75204, 75205, 75206, 75214, 75218, 75220, 75230, and 75240."
+  },
+  {
+    "id": "kb_04",
+    "category": "service_area",
+    "text": "Beyond central Dallas, BlueFlame HVAC also services Plano, Frisco, and Richardson, Texas. Standard travel fees apply for jobs more than 25 miles from our Dallas headquarters."
+  },
+  {
+    "id": "kb_05",
+    "category": "service_area",
+    "text": "We do not currently service Fort Worth, Arlington, Irving, or Garland for residential calls. Commercial accounts in those cities may be considered on a case-by-case basis."
+  },
+  {
+    "id": "kb_06",
+    "category": "services",
+    "text": "BlueFlame HVAC provides residential and light commercial air conditioning repair for all major brands including Carrier, Trane, Lennox, Rheem, Goodman, and York."
+  },
+  {
+    "id": "kb_07",
+    "category": "services",
+    "text": "BlueFlame HVAC installs new central air conditioning systems, heat pumps, mini-split systems, and complete HVAC system replacements. Free in-home estimates for system replacements."
+  },
+  {
+    "id": "kb_08",
+    "category": "services",
+    "text": "Heating services at BlueFlame HVAC cover gas furnaces, electric furnaces, heat pumps, and ductless heating systems. We repair, install, and provide annual maintenance tune-ups."
+  },
+  {
+    "id": "kb_09",
+    "category": "services",
+    "text": "BlueFlame HVAC offers complete ductwork services: duct inspection, duct sealing, duct cleaning, new duct installation, and duct replacement for older homes."
+  },
+  {
+    "id": "kb_10",
+    "category": "services",
+    "text": "Indoor Air Quality (IAQ) services from BlueFlame HVAC include whole-home air purifiers, UV light installations, humidifiers, dehumidifiers, and HEPA filtration upgrades."
+  },
+  {
+    "id": "kb_11",
+    "category": "services",
+    "text": "We provide annual HVAC maintenance plans starting at $189 per year, covering one cooling tune-up in spring and one heating tune-up in fall, plus priority emergency scheduling."
+  },
+  {
+    "id": "kb_12",
+    "category": "pricing",
+    "text": "The standard BlueFlame HVAC diagnostic fee is $89. This covers the technician arriving on-site, diagnosing the problem, and providing a written repair quote. The $89 is waived if you proceed with the repair the same day."
+  },
+  {
+    "id": "kb_13",
+    "category": "pricing",
+    "text": "Typical AC repair costs at BlueFlame HVAC range from $200 to $800 depending on the part and labor required. Common repairs like capacitor replacements are on the lower end; compressor and coil work are on the higher end."
+  },
+  {
+    "id": "kb_14",
+    "category": "pricing",
+    "text": "Typical furnace repair costs at BlueFlame HVAC range from $250 to $900. Igniter and flame sensor swaps are at the low end; heat exchanger and control board repairs are at the high end."
+  },
+  {
+    "id": "kb_15",
+    "category": "pricing",
+    "text": "A full central HVAC system installation through BlueFlame HVAC typically ranges from $5,500 to $12,000 depending on system size, SEER rating, and ductwork condition. We provide free in-home estimates."
+  },
+  {
+    "id": "kb_16",
+    "category": "pricing",
+    "text": "Mini-split installations at BlueFlame HVAC start around $3,500 for a single-zone system and scale up to $9,000 for a multi-zone setup."
+  },
+  {
+    "id": "kb_17",
+    "category": "emergency",
+    "text": "BlueFlame HVAC treats no-heat situations with infants under 1 year old or elderly residents over 70 as emergencies and dispatches the next available technician 24/7."
+  },
+  {
+    "id": "kb_18",
+    "category": "emergency",
+    "text": "BlueFlame HVAC treats no-cooling situations with infants under 1 year old or elderly residents over 70 during the summer months (May through September) as emergencies."
+  },
+  {
+    "id": "kb_19",
+    "category": "emergency",
+    "text": "Any natural gas smell, gas leak, or carbon monoxide alarm is treated as a level-one emergency. Customers should leave the home immediately, call the gas utility, and then call BlueFlame HVAC at our 24/7 emergency line."
+  },
+  {
+    "id": "kb_20",
+    "category": "emergency",
+    "text": "Flooding from a burst HVAC drain pan, condensate line, or boiler is treated as an emergency call. We can usually have a technician on-site within 90 minutes within the Dallas service area."
+  },
+  {
+    "id": "kb_21",
+    "category": "emergency",
+    "text": "Emergency service surcharge: $149 applies for non-business-hours dispatch (after 7 PM weekdays, after 4 PM Saturdays, and all day Sunday). This is in addition to the standard diagnostic fee."
+  },
+  {
+    "id": "kb_22",
+    "category": "warranty",
+    "text": "BlueFlame HVAC provides a 2-year parts and labor warranty on all repairs we perform. If the same component fails within 2 years, return labor is free."
+  },
+  {
+    "id": "kb_23",
+    "category": "warranty",
+    "text": "New system installations from BlueFlame HVAC come with a 10-year manufacturer parts warranty (registered automatically by us) and a 2-year BlueFlame labor warranty."
+  },
+  {
+    "id": "kb_24",
+    "category": "warranty",
+    "text": "Our workmanship guarantee: if you are not satisfied with the quality of the work within 30 days, BlueFlame HVAC will return and make it right at no additional charge."
+  },
+  {
+    "id": "kb_25",
+    "category": "payment",
+    "text": "BlueFlame HVAC accepts Visa, Mastercard, American Express, Discover, ACH transfers, and personal checks. Payment is due at completion of service unless financing has been arranged."
+  },
+  {
+    "id": "kb_26",
+    "category": "payment",
+    "text": "Financing is available through Wisetack with 0% APR options for qualified buyers on jobs over $500. The application takes 60 seconds, has no impact on your credit score, and decisions are instant."
+  },
+  {
+    "id": "kb_27",
+    "category": "payment",
+    "text": "BlueFlame HVAC offers a 5% senior citizen discount (age 65+) and a 5% military and first-responder discount on all repair work. Discounts cannot be combined."
+  },
+  {
+    "id": "kb_28",
+    "category": "licensing",
+    "text": "BlueFlame HVAC is fully licensed by the Texas Department of Licensing and Regulation (TDLR), license number TACLA00056789C, and fully insured for general liability and workers compensation."
+  },
+  {
+    "id": "kb_29",
+    "category": "licensing",
+    "text": "Every BlueFlame HVAC technician is EPA Section 608 certified for refrigerant handling and passes a background check before being dispatched to customer homes."
+  },
+  {
+    "id": "kb_30",
+    "category": "policy",
+    "text": "BlueFlame HVAC arrival windows are 2 hours wide. We text the customer with a 30-minute heads-up before the technician arrives, including the tech's name and photo."
+  },
+  {
+    "id": "kb_31",
+    "category": "policy",
+    "text": "If you need to cancel or reschedule a BlueFlame HVAC appointment, please call at least 2 hours before the start of your arrival window to avoid a $49 cancellation fee."
+  },
+  {
+    "id": "kb_32",
+    "category": "policy",
+    "text": "BlueFlame HVAC honors written quotes for 30 days. Quotes for full system installations include all labor, refrigerant, permits, and standard disposal of the old equipment."
+  },
+  {
+    "id": "kb_33",
+    "category": "faq",
+    "text": "How often should I change my HVAC air filter? BlueFlame HVAC recommends changing a 1-inch filter every 1 to 3 months, and a 4-inch media filter every 6 to 12 months, depending on pets and household dust."
+  },
+  {
+    "id": "kb_34",
+    "category": "faq",
+    "text": "How long does a new AC installation take? Most BlueFlame HVAC residential AC installations take a single day, typically 6 to 8 hours from arrival to startup and customer walkthrough."
+  },
+  {
+    "id": "kb_35",
+    "category": "faq",
+    "text": "Do I need a permit for an HVAC replacement in Dallas? Yes. The city of Dallas requires a mechanical permit for system replacements. BlueFlame HVAC pulls the permit and handles inspection scheduling on your behalf."
+  },
+  {
+    "id": "kb_36",
+    "category": "faq",
+    "text": "Is BlueFlame HVAC's diagnostic fee waived if I proceed with the repair? Yes. If you authorize and complete the recommended repair the same day, the $89 diagnostic fee is waived and not charged."
+  },
+  {
+    "id": "kb_37",
+    "category": "faq",
+    "text": "Do you service tenant rentals and property management properties? Yes. BlueFlame HVAC services single-family rentals, condos, and small multi-family. Property managers can set up net-30 invoicing after a credit check."
+  },
+  {
+    "id": "kb_38",
+    "category": "faq",
+    "text": "What brands does BlueFlame HVAC install? We are an authorized dealer for Carrier and Trane, and we also install Lennox, Rheem, Goodman, York, and Mitsubishi mini-splits."
+  }
+]

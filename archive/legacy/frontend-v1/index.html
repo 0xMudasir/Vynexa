@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vynexa — AI Receptionist</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased">
+
+  <!-- ============================ TOP HEADER ============================ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+            <path d="M12 2C12 2 5 8 5 14a7 7 0 0 0 14 0c0-2.2-1-4.2-2.4-5.8-.4 1.4-1.3 2.3-2.3 2.3 .6-2.3-.6-5.4-2.3-6.5.3 2-1 3.6-2 4.6C11.3 6.4 12 4.2 12 2Z" fill="#fff"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-name">Vynexa</h1>
+          <p id="brand-sub" class="brand-sub">AI Receptionist</p>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <div class="hstat live" title="Session live">
+          <span class="live-dot"></span><span>Live</span>
+        </div>
+        <div class="hstat counter" title="Bookings confirmed this session">
+          <strong id="bookings-count">0</strong><span>bookings</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash">
+    <div class="dash-grid">
+
+      <!-- ===================== LEFT COLUMN — CALL PANEL ===================== -->
+      <aside class="col-left">
+
+        <!-- Mode toggle -->
+        <div class="seg-toggle" role="tablist" aria-label="Interaction mode">
+          <button id="mode-text" type="button" class="seg" role="tab">⌨ Text</button>
+          <button id="mode-voice" type="button" class="seg seg-active" role="tab">🎙 Voice</button>
+        </div>
+
+        <!-- Conversation card -->
+        <section id="conv-card" class="card conv-card" data-mode="voice">
+          <div class="conv-head">
+            <span class="mini-label"><span class="live-dot live-dot--green"></span> Duplex Voice</span>
+            <span id="status-line" class="conv-status" aria-live="polite"></span>
+          </div>
+
+          <!-- Transcript -->
+          <div id="transcript" class="transcript" aria-live="polite"></div>
+
+          <!-- Sample chips -->
+          <div class="samples-row">
+            <span class="samples-label">Try a sample</span>
+            <div id="samples" class="samples"></div>
+          </div>
+
+          <!-- TEXT MODE: textarea + send -->
+          <div class="text-only">
+            <textarea
+              id="caller-message"
+              rows="2"
+              class="msg-input"
+              placeholder="Type the caller's message — or use the mic to dictate."
+            ></textarea>
+            <div class="text-actions">
+              <button id="mic-btn" type="button" class="mic-btn" aria-pressed="false">
+                <span id="mic-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg></span>
+                <span id="mic-label">Speak</span>
+              </button>
+              <button id="process-btn" class="btn-send">Send</button>
+            </div>
+            <label class="opt-row">
+              <input type="checkbox" id="autosend-toggle" class="accent-green" checked />
+              <span>Auto-send after speaking</span>
+            </label>
+          </div>
+
+          <!-- VOICE MODE: start call -->
+          <div class="voice-only">
+            <button id="start-call-btn" type="button" class="call-btn">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>Start Call</span>
+            </button>
+            <div class="voice-opts">
+              <label class="opt-row" id="speak-toggle-wrap">
+                <input type="checkbox" id="speak-toggle" class="accent-green" checked />
+                <span>Speak replies</span>
+              </label>
+              <label class="opt-row" title="Let the caller interrupt the agent by speaking. Turn off if the mic hears the agent's own voice.">
+                <input type="checkbox" id="bargein-toggle" class="accent-green" checked />
+                <span>Allow interrupting</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- shared footer: session + voice transport -->
+          <div class="conv-foot">
+            <div id="voice-controls" class="voice-controls">
+              <button id="replay-btn" type="button" class="mini-btn" disabled>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20"/></svg> Replay
+              </button>
+              <button id="stop-btn" type="button" class="mini-btn" disabled>
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg> Stop
+              </button>
+              <span id="voice-status" class="voice-status"></span>
+            </div>
+            <div id="session-line" class="session-line"></div>
+            <span id="voice-unsupported" class="warn-pill hidden">Voice needs Chrome or Edge.</span>
+            <span id="stt-unsupported" class="warn-pill hidden">Mic input needs Chrome or Edge.</span>
+          </div>
+        </section>
+
+        <!-- Inline loading + error (kept for JS hooks) -->
+        <div id="loading" class="hidden loading-strip">
+          <div class="call-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <span>Routing through the agents…</span>
+        </div>
+        <div id="error" class="hidden error-strip" role="alert"></div>
+
+        <!-- CALL FEED -->
+        <section class="card feed-card">
+          <div class="section-head">
+            <span class="section-label">Call Feed</span>
+            <span id="callfeed-count" class="count-pill">0 total</span>
+          </div>
+          <ul id="callfeed" class="callfeed">
+            <li class="feed-empty">No calls yet this session.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- ===================== RIGHT COLUMN ===================== -->
+      <section class="col-right">
+
+        <!-- AGENT PIPELINE -->
+        <div class="section-head section-head--lg">
+          <span class="section-label">Agent Pipeline</span>
+          <span id="pipe-progress" class="count-pill">0/4 complete</span>
+        </div>
+
+        <div id="results" class="pipeline-grid">
+          <!-- Card 1 — Triage / ReAct -->
+          <article id="pcard-triage" class="pcard" data-accent="amber" data-state="idle">
+            <div class="pcard-head">
+              <span class="pcard-title"><span class="dot dot-amber"></span> Triage Agent</span>
+              <span class="badge badge-amber">ReAct Agent</span>
+            </div>
+            <p id="pbody-triage" class="pcard-body">Awaiting caller message…</p>
+            <div class="pcard-foot">
+              <div class="conf">
+                <div class="conf-top">
+                  <span id="pconflabel-triage" class="conf-label">Confidence</span>
+                  <span id="pconfval-triage" class="conf-val">—</span>
+                </div>
+                <div class="conf-track"><div id="pconf-triage" class="conf-bar bar-amber" style="width:0%"></div></div>
+              </div>
+              <div class="pcard-meta">
+                <span id="plat-triage" class="latency"></span>
+                <span id="pstate-triage" class="state-ico"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 — Knowledge / RAG -->
+          <article id="pcard-knowledge" class="pcard" data-accent="blue" data-state="idle">
+            <div class="pcard-head">
+              <span class="pcard-title"><span class="dot dot-blue"></span> Knowledge Agent</span>
+              <span class="badge badge-blue">RAG Agent</span>
+            </div>
+            <p id="pbody-knowledge" class="pcard-body">Not triggered yet.</p>
+            <div class="pcard-foot">
+              <div class="conf">
+                <div class="conf-top">
+                  <span id="pconflabel-knowledge" class="conf-label">Top similarity</span>
+                  <span id="pconfval-knowledge" class="conf-val">—</span>
+                </div>
+                <div class="conf-track"><div id="pconf-knowledge" class="conf-bar bar-blue" style="width:0%"></div></div>
+              </div>
+              <div class="pcard-meta">
+                <span id="plat-knowledge" class="latency"></span>
+                <span id="pstate-knowledge" class="state-ico"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 — Booking / Tool-Use -->
+          <article id="pcard-booking" class="pcard" data-accent="green" data-state="idle">
+            <div class="pcard-head">
+              <span class="pcard-title"><span class="dot dot-green"></span> Booking Agent</span>
+              <span class="badge badge-green">Tool-Use Agent</span>
+            </div>
+            <p id="pbody-booking" class="pcard-body">Not triggered yet.</p>
+            <div class="pcard-foot">
+              <div class="conf">
+                <div class="conf-top">
+                  <span id="pconflabel-booking" class="conf-label">Confidence</span>
+                  <span id="pconfval-booking" class="conf-val">—</span>
+                </div>
+                <div class="conf-track"><div id="pconf-booking" class="conf-bar bar-green" style="width:0%"></div></div>
+              </div>
+              <div class="pcard-meta">
+                <span id="plat-booking" class="latency"></span>
+                <span id="pstate-booking" class="state-ico"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 — Orchestrator / Planner-Router -->
+          <article id="pcard-orchestrator" class="pcard" data-accent="purple" data-state="idle">
+            <div class="pcard-head">
+              <span class="pcard-title"><span class="dot dot-purple"></span> Orchestrator</span>
+              <span class="badge badge-purple">Planner-Router</span>
+            </div>
+            <p id="pbody-orchestrator" class="pcard-body">Awaiting plan…</p>
+            <div class="pcard-foot">
+              <div class="conf">
+                <div class="conf-top">
+                  <span id="pconflabel-orchestrator" class="conf-label">Route complete</span>
+                  <span id="pconfval-orchestrator" class="conf-val">—</span>
+                </div>
+                <div class="conf-track"><div id="pconf-orchestrator" class="conf-bar bar-purple" style="width:0%"></div></div>
+              </div>
+              <div class="pcard-meta">
+                <span id="plat-orchestrator" class="latency"></span>
+                <span id="pstate-orchestrator" class="state-ico"></span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- OUTCOME + CALL DETAILS -->
+        <div class="lower-grid">
+
+          <!-- OUTCOME -->
+          <section class="card outcome-card">
+            <div class="section-head">
+              <span class="section-label">Outcome</span>
+              <div class="outcome-head-right">
+                <span id="outcome-pill" class="status-pill status-idle">Idle</span>
+                <button id="summary-copy" type="button" class="ghost-btn" title="Copy summary">Copy</button>
+                <button id="summary-json" type="button" class="ghost-btn" title="Download JSON">.json</button>
+                <button id="summary-txt" type="button" class="ghost-btn hidden" title="Download text">.txt</button>
+              </div>
+            </div>
+
+            <p id="outcome-summary" class="outcome-summary">Run a call to see the outcome summary.</p>
+            <h3 id="summary-headline" class="hidden"></h3>
+            <dl id="summary-fields" class="hidden"></dl>
+
+            <div class="stat-tiles">
+              <div class="tile"><span class="tile-ico">🗓</span><div><span class="tile-label">Booking</span><span id="stat-booking" class="tile-val">—</span></div></div>
+              <div class="tile"><span class="tile-ico">👷</span><div><span class="tile-label">Technician</span><span id="stat-tech" class="tile-val">—</span></div></div>
+              <div class="tile"><span class="tile-ico">📍</span><div><span class="tile-label">Service area</span><span id="stat-area" class="tile-val">—</span></div></div>
+              <div class="tile"><span class="tile-ico">⏱</span><div><span class="tile-label">Urgency</span><span id="stat-urgency" class="tile-val">—</span></div></div>
+            </div>
+
+            <div id="outcome-callout" class="callout hidden"></div>
+
+            <details id="outcome-know-wrap" class="kb-expand hidden">
+              <summary>▸ Knowledge Agent answer</summary>
+              <p id="knowledge-answer" class="kb-answer"></p>
+            </details>
+          </section>
+
+          <!-- CALL DETAILS -->
+          <section class="card details-card">
+            <div class="section-head">
+              <span class="section-label">Call Details</span>
+              <span id="cd-title" class="cd-title">—</span>
+            </div>
+
+            <dl class="kv">
+              <div class="kv-row"><dt>Caller</dt><dd id="cd-name">—</dd></div>
+              <div class="kv-row"><dt>Phone</dt><dd id="cd-phone">—</dd></div>
+              <div class="kv-row"><dt>Address</dt><dd id="cd-address">—</dd></div>
+              <div class="kv-row"><dt>Problem</dt><dd id="cd-problem">—</dd></div>
+              <div class="kv-row"><dt>Intent</dt><dd id="cd-intent">—</dd></div>
+              <div class="kv-row"><dt>Urgency</dt><dd id="cd-urgency">—</dd></div>
+            </dl>
+
+            <details class="cd-expand">
+              <summary>▸ Triage ReAct trace</summary>
+              <div id="triage-trace" class="trace-list"></div>
+              <h4 class="micro-label">Final structured output</h4>
+              <pre id="triage-final" class="code-block"></pre>
+            </details>
+
+            <details class="cd-expand">
+              <summary>▸ Booking tool calls</summary>
+              <div id="booking-banner" class="booking-banner"></div>
+              <div id="booking-calls" class="trace-list"></div>
+            </details>
+
+            <div class="rag-block">
+              <h4 class="micro-label">RAG similarity — top 3</h4>
+              <div id="knowledge-sources" class="rag-bars"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="dash-foot">
+    <span class="foot-strong">Patterns:</span>
+    Planner-Router · ReAct · Tool-Use · RAG
+  </footer>
+
+  <!-- hidden element kept so legacy reply hook never errors -->
+  <span id="final-reply" class="hidden"></span>
+
+  <script src="script.js"></script>
+</body>
+</html>

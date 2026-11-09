@@ -1,0 +1,27 @@
+# Never ship secrets or local state in the image.
+.env
+.env.*
+!.env.example
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Local tooling and build noise
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.claude/
+.git/
+*.log
+
+# Not needed at runtime
+tests/
+archive/
+report_assets/
+docs/
+*.docx
+*.pdf
+VYNEXA_COMPLETION_BRIEF.md

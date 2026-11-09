@@ -1,0 +1,86 @@
+[
+  {
+    "slot_id": "slot_01",
+    "start_time": "2026-05-28T09:00:00-05:00",
+    "end_time": "2026-05-28T10:00:00-05:00",
+    "technician": "Mike",
+    "available": false
+  },
+  {
+    "slot_id": "slot_02",
+    "start_time": "2026-05-28T11:00:00-05:00",
+    "end_time": "2026-05-28T12:00:00-05:00",
+    "technician": "Sarah",
+    "available": false
+  },
+  {
+    "slot_id": "slot_03",
+    "start_time": "2026-05-28T14:00:00-05:00",
+    "end_time": "2026-05-28T15:00:00-05:00",
+    "technician": "Carlos",
+    "available": false
+  },
+  {
+    "slot_id": "slot_04",
+    "start_time": "2026-05-28T16:00:00-05:00",
+    "end_time": "2026-05-28T17:00:00-05:00",
+    "technician": "Mike",
+    "available": false
+  },
+  {
+    "slot_id": "slot_05",
+    "start_time": "2026-05-29T08:00:00-05:00",
+    "end_time": "2026-05-29T09:00:00-05:00",
+    "technician": "Sarah",
+    "available": false
+  },
+  {
+    "slot_id": "slot_06",
+    "start_time": "2026-05-29T10:00:00-05:00",
+    "end_time": "2026-05-29T11:00:00-05:00",
+    "technician": "Carlos",
+    "available": false
+  },
+  {
+    "slot_id": "slot_07",
+    "start_time": "2026-05-29T13:00:00-05:00",
+    "end_time": "2026-05-29T14:00:00-05:00",
+    "technician": "Mike",
+    "available": false
+  },
+  {
+    "slot_id": "slot_08",
+    "start_time": "2026-05-29T15:00:00-05:00",
+    "end_time": "2026-05-29T16:00:00-05:00",
+    "technician": "Sarah",
+    "available": false
+  },
+  {
+    "slot_id": "slot_09",
+    "start_time": "2026-05-30T09:00:00-05:00",
+    "end_time": "2026-05-30T10:00:00-05:00",
+    "technician": "Carlos",
+    "available": false
+  },
+  {
+    "slot_id": "slot_10",
+    "start_time": "2026-05-30T11:00:00-05:00",
+    "end_time": "2026-05-30T12:00:00-05:00",
+    "technician": "Mike",
+    "available": false
+  },
+  {
+    "slot_id": "slot_11",
+    "start_time": "2026-05-30T13:00:00-05:00",
+    "end_time": "2026-05-30T14:00:00-05:00",
+    "technician": "Sarah",
+    "available": false
+  },
+  {
+    "slot_id": "slot_12",
+    "start_time": "2026-05-30T15:00:00-05:00",
+    "end_time": "2026-05-30T16:00:00-05:00",
+    "technician": "Carlos",
+    "available": false
+  }
+]

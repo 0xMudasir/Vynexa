@@ -1,0 +1,37 @@
+# Fly.io config. First run:
+#   fly launch --no-deploy --copy-config        (pick a unique app name)
+#   fly volumes create vynexa_data --size 1 --region dfw
+#   fly secrets set LLM_API_KEY=... ADMIN_PASSWORD=...
+#   fly deploy
+app = "vynexa"
+primary_region = "dfw"
+
+[env]
+  PORT = "8080"
+  DATABASE_PATH = "/data/vynexa.db"
+  NOTIFY_PROVIDER = "console"
+  DEMO_MODE = "true"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Never sleep: a cold start ruins a live demo.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    timeout = "5s"
+    method = "GET"
+    path = "/api/health"
+
+# SQLite lives on this volume, so data survives redeploys.
+[[mounts]]
+  source = "vynexa_data"
+  destination = "/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

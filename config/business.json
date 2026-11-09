@@ -1,0 +1,24 @@
+{
+  "business_name": "BlueFlame HVAC",
+  "tagline": "AI Receptionist · BlueFlame HVAC",
+  "location": "Dallas, Texas",
+  "timezone": "America/Chicago",
+  "hours": {
+    "mon": ["07:00", "19:00"], "tue": ["07:00", "19:00"], "wed": ["07:00", "19:00"],
+    "thu": ["07:00", "19:00"], "fri": ["07:00", "19:00"], "sat": ["08:00", "16:00"],
+    "sun": null
+  },
+  "slot_minutes": 120,
+  "booking_horizon_days": 7,
+  "technicians": ["Mike", "Sarah", "Carlos"],
+  "emergency_buffer_slots_per_day": 1,
+  "emergency_callback_minutes": 15,
+  "emergency_phone": "+1 214 555 0100",
+  "avg_job_value_usd": 350,
+  "service_zips": [
+    "75201", "75202", "75204", "75205", "75206",
+    "75214", "75218", "75220", "75230", "75240"
+  ],
+  "service_cities": ["Plano", "Frisco", "Richardson"],
+  "service_area_summary": "central Dallas, plus Plano, Frisco and Richardson"
+}

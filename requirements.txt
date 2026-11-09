@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+httpx
+python-dotenv
+pydantic
+rank-bm25
+numpy
+tzdata
+phonenumbers
