@@ -14,4 +14,4 @@ data/*.db-wal
 data/*.db-shm
 
 # Claude Code local settings
-.claude/settings.local.json
+.claude/

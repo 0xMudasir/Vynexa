@@ -12,6 +12,32 @@ before Vynexa speaks.
 - **Owner** tab (password): calls handled, bookings, emergencies, after-hours
   calls, estimated revenue, and every call's transcript and alerts.
 
+![Vynexa Live Call screen with sample calls, the call outcome panel and the four agents](docs/images/live-call.png)
+
+## Features
+
+- **Voice or text calls:** speech recognition and spoken replies in Chrome or Edge, or a text chat.
+- **Multi-agent pipeline:** a Triage agent (ReAct) routes each turn to a Knowledge agent (BM25 retrieval over the
+  company's knowledge base) and a Booking agent (tool use), and a Reply step writes the answer.
+- **Grounded replies:** the outcome of a call is decided by code, and a reply guard checks every answer against the
+  claims it is allowed to make.
+- **Real bookings:** a rolling calendar with an emergency buffer, service-area checks by ZIP code and city.
+- **Owner alerts:** SMS through Twilio, WhatsApp, or console output for local runs.
+- **Owner dashboard:** calls handled, bookings, emergencies, estimated revenue, full transcripts.
+- **Production basics:** SQLite storage, per-IP rate limiting, Docker image, deploy configs for Render, Railway and
+  Fly.io, and 217 tests that run without network or LLM calls.
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Backend | Python, FastAPI, uvicorn, Pydantic, httpx |
+| AI | OpenAI-compatible LLM API (Groq by default), rank-bm25 retrieval |
+| Storage | SQLite |
+| Frontend | HTML, CSS and JavaScript with the Web Speech API |
+| Alerts | Twilio SMS, WhatsApp |
+| Delivery | Docker, Render, Railway, Fly.io, pytest |
+
 ## How it works
 
 ```
@@ -31,6 +57,17 @@ caller ─▶ Triage (ReAct) ─┬─▶ Knowledge (RAG, BM25)  ─┐
 | SMS / WhatsApp / console alerts | `backend/notify/` (setup: [docs/NOTIFICATIONS.md](docs/NOTIFICATIONS.md)) |
 | Business settings | `config/business.json` |
 | Frontend (no build step) | `frontend/index.html`, `style.css`, `app.js` |
+
+## Project structure
+
+```
+backend/        FastAPI app, orchestrator, agents, tools, reply guard, notifications
+config/         business settings (business.json)
+frontend/       static UI served by the backend
+tests/          pytest suite (fake LLM, no network)
+scripts/        test notification and report helpers
+docs/           notification setup
+```
 
 ## Run it locally
 
@@ -149,3 +186,18 @@ fly deploy
 3. **0:45–1:20** Emergency (no AC, baby at home): flame "Emergency escalated" card, and the alert arrives on the phone.
 4. **1:20–1:40** Open **Behind the scenes**: "four AI agents check every answer before Vynexa speaks."
 5. **1:40–2:00** Owner tab: calls handled, bookings, estimated revenue. "Free 2-week pilot."
+
+## Roadmap
+
+- Answer real phone numbers through a telephony provider.
+- Accounts for several businesses (multi-tenant).
+- More languages, starting with Urdu and Spanish.
+- A public demo deployment.
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+## Contact
+
+Mudasir Ali · GitHub [@0xMudasir](https://github.com/0xMudasir)
